@@ -1,0 +1,166 @@
+import { DronePilot, CivilDefense, FlightRequest, Equipment, User } from '@/types';
+
+export const mockDronePilots: DronePilot[] = [
+  {
+    id: '1',
+    email: 'pilot1@example.com',
+    name: 'João Silva',
+    role: 'drone_pilot',
+    status: 'verified',
+    phone: '+55 11 98765-4321',
+    state: 'São Paulo',
+    city: 'São Paulo',
+    certifications: ['ANAC Certified', 'Emergency Response'],
+    experience: '5 years',
+    equipment: [],
+    completedRequests: [],
+    availability: {
+      state: 'São Paulo',
+      city: 'São Paulo',
+      observations: 'Available weekends and evenings'
+    },
+    createdAt: new Date('2024-01-15'),
+    updatedAt: new Date('2024-10-01'),
+  },
+  {
+    id: '2',
+    email: 'pilot2@example.com',
+    name: 'Maria Santos',
+    role: 'drone_pilot',
+    status: 'verified',
+    phone: '+55 21 98765-1234',
+    state: 'Rio de Janeiro',
+    city: 'Rio de Janeiro',
+    certifications: ['ANAC Certified', 'Aerial Photography'],
+    experience: '3 years',
+    equipment: [],
+    completedRequests: [],
+    availability: {
+      state: 'Rio de Janeiro',
+      city: 'Rio de Janeiro',
+    },
+    createdAt: new Date('2024-02-20'),
+    updatedAt: new Date('2024-09-28'),
+  },
+];
+
+export const mockCivilDefense: CivilDefense[] = [
+  {
+    id: '3',
+    email: 'defesa.civil@sp.gov.br',
+    name: 'Carlos Oliveira',
+    role: 'civil_defense',
+    status: 'verified',
+    phone: '+55 11 3333-4444',
+    state: 'São Paulo',
+    city: 'Campinas',
+    organization: 'Defesa Civil de Campinas',
+    position: 'Coordenador',
+    requestedFlights: [],
+    availability: {
+      state: 'São Paulo',
+      city: 'Campinas',
+    },
+    createdAt: new Date('2024-01-10'),
+    updatedAt: new Date('2024-10-02'),
+  },
+];
+
+export const mockEquipment: Equipment[] = [
+  {
+    id: 'eq1',
+    ownerId: '1',
+    type: 'Multirotor',
+    manufacturer: 'DJI',
+    model: 'Mavic 3 Enterprise',
+    status: 'verified',
+    capabilities: ['Thermal Camera', '4K Video', 'Night Vision'],
+    registrationNumber: 'PP-ABC123',
+    lastMaintenance: new Date('2024-09-01'),
+    createdAt: new Date('2024-01-15'),
+    updatedAt: new Date('2024-09-01'),
+  },
+  {
+    id: 'eq2',
+    ownerId: '1',
+    type: 'Fixed Wing',
+    manufacturer: 'SenseFly',
+    model: 'eBee X',
+    status: 'verified',
+    capabilities: ['Mapping', 'Long Range', 'Photogrammetry'],
+    registrationNumber: 'PP-XYZ789',
+    createdAt: new Date('2024-03-10'),
+    updatedAt: new Date('2024-08-15'),
+  },
+];
+
+export const mockFlightRequests: FlightRequest[] = [
+  {
+    id: 'fr1',
+    requesterId: '3',
+    requester: mockCivilDefense[0],
+    pilotId: '1',
+    pilot: mockDronePilots[0],
+    status: 'in_progress',
+    title: 'Emergency Flood Assessment',
+    description: 'Need aerial surveillance of flooded areas in Campinas region',
+    location: {
+      state: 'São Paulo',
+      city: 'Campinas',
+      address: 'Região do Rio Atibaia',
+      coordinates: {
+        lat: -22.9099,
+        lng: -47.0626
+      }
+    },
+    requestType: 'Emergency Response',
+    urgency: 'critical',
+    requiredCapabilities: ['Thermal Camera', '4K Video'],
+    scheduledDate: new Date('2024-10-05'),
+    observations: 'Access roads may be blocked',
+    messages: [
+      {
+        id: 'msg1',
+        flightRequestId: 'fr1',
+        senderId: '3',
+        senderName: 'Carlos Oliveira',
+        senderRole: 'civil_defense',
+        message: 'We need this assessment urgently due to heavy rainfall',
+        timestamp: new Date('2024-10-03T08:00:00'),
+        read: true,
+      },
+      {
+        id: 'msg2',
+        flightRequestId: 'fr1',
+        senderId: '1',
+        senderName: 'João Silva',
+        senderRole: 'drone_pilot',
+        message: 'Understood. I can deploy within 2 hours with thermal equipment.',
+        timestamp: new Date('2024-10-03T08:15:00'),
+        read: true,
+      },
+    ],
+    createdAt: new Date('2024-10-03'),
+    updatedAt: new Date('2024-10-03T08:15:00'),
+  },
+  {
+    id: 'fr2',
+    requesterId: '3',
+    requester: mockCivilDefense[0],
+    status: 'pending',
+    title: 'Forest Fire Monitoring',
+    description: 'Monitor potential fire spread in Serra da Mantiqueira',
+    location: {
+      state: 'São Paulo',
+      city: 'Campos do Jordão',
+      address: 'Serra da Mantiqueira',
+    },
+    requestType: 'Fire Monitoring',
+    urgency: 'high',
+    requiredCapabilities: ['Thermal Camera', 'Long Range'],
+    scheduledDate: new Date('2024-10-06'),
+    messages: [],
+    createdAt: new Date('2024-10-02'),
+    updatedAt: new Date('2024-10-02'),
+  },
+];
